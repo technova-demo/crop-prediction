@@ -31,3 +31,20 @@ measurements move together:
 ```bash
 jupyter lab notebooks/explore_crops.ipynb
 ```
+
+## Train it
+
+```bash
+python -m crop_prediction.train
+```
+
+This fits a random forest to every row and saves it as `models/crop_model.joblib`, which stays out
+of git as well.
+
+## Test it
+
+```bash
+pytest
+```
+
+The tests use made-up fields, so they need no download.
