@@ -41,6 +41,16 @@ python -m crop_prediction.train
 This fits a random forest to every row and saves it as `models/crop_model.joblib`, which stays out
 of git as well.
 
+## Measure it
+
+```bash
+python -m crop_prediction.evaluate
+```
+
+This trains on four fifths of the rows and predicts the rest, five times over, so each row is
+predicted by a forest that has not seen it. It prints the share of right answers and the crops that
+get mixed up. The rows are tidier than real fields, so expect more mistakes on a real farm.
+
 ## Test it
 
 ```bash
