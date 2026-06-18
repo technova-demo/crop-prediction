@@ -6,6 +6,18 @@ advice pilot.
 > This repository is demo data for EnterpriseMind. TechNova and the people in its history are
 > fictional.
 
+## Use it
+
+Download the data and train the model, as described below. Then give the measurements of a field:
+
+```bash
+python -m crop_prediction.recommend --N 90 --P 42 --K 43 --ph 6.5 \
+    --temperature 21 --humidity 82 --rainfall 203
+```
+
+It prints up to three crops, each with the share of the model's trees that chose it. The share
+tells how clear the choice is, not how good the harvest will be.
+
 ## Data
 
 The project learns from the
