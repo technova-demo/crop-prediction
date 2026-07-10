@@ -70,3 +70,12 @@ pytest
 ```
 
 The tests use made-up fields, so they need no download.
+
+## Status
+
+- [x] Recommend crops from the command line
+- [x] Measure the model on fields it has not seen
+- [ ] A page for field officers
+- [ ] The rainfall of the trial farms
+- [ ] A yield estimate for paddy fields
+- [ ] Reasons for a recommendation
