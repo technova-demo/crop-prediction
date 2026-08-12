@@ -8,14 +8,20 @@ advice pilot.
 
 ## Use it
 
-Download the data and train the model, as described below. Then give the measurements of a field:
+Download the data and train the model, as described below. Then start the page for field officers:
+
+```bash
+streamlit run app.py
+```
+
+Or give the measurements of a field on the command line:
 
 ```bash
 python -m crop_prediction.recommend --N 90 --P 42 --K 43 --ph 6.5 \
     --temperature 21 --humidity 82 --rainfall 203
 ```
 
-It prints up to three crops, each with the share of the model's trees that chose it. The share
+Both show up to three crops, each with the share of the model's trees that chose it. The share
 tells how clear the choice is, not how good the harvest will be.
 
 ## Data
