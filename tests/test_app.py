@@ -26,6 +26,14 @@ def test_page_recommends_crops_for_the_measurements(page):
     assert recommendation.value == "**rice**: 100% of the model's trees chose it"
 
 
+def test_choosing_a_farm_and_a_month_fills_in_the_rainfall(page):
+    page.selectbox[0].select("Coast farm").run()
+    page.selectbox[1].select("June").run()
+
+    assert page.number_input[-1].label == "Rainfall (mm)"
+    assert page.number_input[-1].value == 286
+
+
 def test_page_asks_for_a_training_when_there_is_no_model(tmp_path, monkeypatch):
     monkeypatch.setattr("crop_prediction.model.MODEL_FILE", tmp_path / "missing.joblib")
 

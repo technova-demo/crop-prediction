@@ -41,6 +41,10 @@ pip install -r requirements-dev.txt
 bash scripts/download_data.sh
 ```
 
+`data/farm_rainfall.csv` holds the usual rainfall of the five trial farms, in millimeters per
+month. The page fills it in for fields near one of them. The farms and their figures are made up
+for this demo.
+
 ## Explore it
 
 `notebooks/explore_crops.ipynb` shows the rows per crop, what each crop needs and which
