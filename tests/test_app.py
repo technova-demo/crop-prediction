@@ -2,7 +2,7 @@ import joblib
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from crop_prediction.model import train_forest
+from crop_prediction.model import train_model
 
 # The page shows its inputs in this order: the soil on the left, then the weather.
 RICE_FIELD = [80, 45, 40, 6.4, 24, 82, 230]
@@ -11,7 +11,7 @@ RICE_FIELD = [80, 45, 40, 6.4, 24, 82, 230]
 @pytest.fixture
 def page(crops, tmp_path, monkeypatch) -> AppTest:
     model_file = tmp_path / "crop_model.joblib"
-    joblib.dump(train_forest(crops), model_file)
+    joblib.dump(train_model(crops), model_file)
     monkeypatch.setattr("crop_prediction.model.MODEL_FILE", model_file)
     return AppTest.from_file("../app.py", default_timeout=30).run()
 
@@ -24,6 +24,13 @@ def test_page_recommends_crops_for_the_measurements(page):
     assert not page.exception
     [recommendation] = page.markdown
     assert recommendation.value == "**rice**: 100% of the model's trees chose it"
+
+
+def test_page_warns_about_a_value_the_model_has_never_seen(page):
+    page.number_input[3].set_value(65)
+    page.button[0].click().run()
+
+    assert page.warning[0].value == "ph is 65, but the model only knows 6.4 to 8.2"
 
 
 def test_choosing_a_farm_and_a_month_fills_in_the_rainfall(page):

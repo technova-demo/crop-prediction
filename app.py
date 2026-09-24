@@ -3,7 +3,7 @@
 import joblib
 import streamlit as st
 
-from crop_prediction.model import MODEL_FILE
+from crop_prediction.model import MODEL_FILE, describe_unseen_values
 from crop_prediction.rainfall import load_farm_rainfall
 from crop_prediction.recommend import recommend_crops
 
@@ -38,5 +38,8 @@ with st.form("field"):
     submitted = st.form_submit_button("Recommend crops")
 
 if submitted:
-    for crop, share in recommend_crops(joblib.load(MODEL_FILE), field).items():
+    model = joblib.load(MODEL_FILE)
+    for warning in describe_unseen_values(model, field):
+        st.warning(warning)
+    for crop, share in recommend_crops(model, field).items():
         st.write(f"**{crop}**: {share:.0%} of the model's trees chose it")

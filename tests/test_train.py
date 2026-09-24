@@ -11,4 +11,4 @@ def test_training_saves_a_model_of_every_crop_in_the_data(crops, tmp_path, monke
 
     train.main()
 
-    assert joblib.load(MODEL_FILE).classes_.tolist() == ["chickpea", "coffee", "rice"]
+    assert joblib.load(MODEL_FILE).forest.classes_.tolist() == ["chickpea", "coffee", "rice"]

@@ -4,20 +4,19 @@ import argparse
 
 import joblib
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
 
 from crop_prediction.dataset import FEATURES
-from crop_prediction.model import MODEL_FILE
+from crop_prediction.model import MODEL_FILE, CropModel, describe_unseen_values
 
 MOST_CROPS = 3
 
 
-def recommend_crops(forest: RandomForestClassifier, field: dict[str, float]) -> pd.Series:
+def recommend_crops(model: CropModel, field: dict[str, float]) -> pd.Series:
     """Give the crops that most trees chose for a field, with each crop's share of the trees."""
     # Each tree is grown until its leaves hold a single crop, so it gives that crop all of its
     # probability, and the average over the trees is the share of trees that chose the crop.
-    [shares] = forest.predict_proba(pd.DataFrame([field], columns=FEATURES))
-    crops = pd.Series(shares, index=forest.classes_).nlargest(MOST_CROPS)
+    [shares] = model.forest.predict_proba(pd.DataFrame([field], columns=FEATURES))
+    crops = pd.Series(shares, index=model.forest.classes_).nlargest(MOST_CROPS)
     return crops[crops > 0]
 
 
@@ -31,7 +30,10 @@ def read_field() -> dict[str, float]:
 
 def main() -> None:
     field = read_field()
-    for crop, share in recommend_crops(joblib.load(MODEL_FILE), field).items():
+    model = joblib.load(MODEL_FILE)
+    for warning in describe_unseen_values(model, field):
+        print(f"Warning: {warning}")
+    for crop, share in recommend_crops(model, field).items():
         print(f"{crop}: {share:.0%} of the trees")
 
 

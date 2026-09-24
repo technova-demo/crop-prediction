@@ -22,7 +22,8 @@ python -m crop_prediction.recommend --N 90 --P 42 --K 43 --ph 6.5 \
 ```
 
 Both show up to three crops, each with the share of the model's trees that chose it. The share
-tells how clear the choice is, not how good the harvest will be.
+tells how clear the choice is, not how good the harvest will be. Both also warn about a value
+outside the data that the model learned from, because the model answers for any numbers.
 
 ## Data
 
