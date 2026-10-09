@@ -86,7 +86,8 @@ The tests use made-up fields, so they need no download.
 
 - [x] Recommend crops from the command line
 - [x] Measure the model on fields it has not seen
-- [ ] A page for field officers
-- [ ] The rainfall of the trial farms
+- [x] A page for field officers
+- [x] The rainfall of the trial farms
+- [x] Warnings about values the model has never seen
 - [ ] A yield estimate for paddy fields
 - [ ] Reasons for a recommendation
