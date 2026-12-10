@@ -46,13 +46,21 @@ bash scripts/download_data.sh
 month. The page fills it in for fields near one of them. The farms and their figures are made up
 for this demo.
 
+For the yield estimate (#5), a notebook explores the
+[Paddy Dataset](https://archive.ics.uci.edu/dataset/1186/paddy+dataset) of the UCI Machine Learning
+Repository: 2,790 records of paddy fields with their variety, soil, weather and yield. No model
+uses it yet. Download the zip file from that page by hand and put its `paddydataset.csv` into
+`data/`.
+
 ## Explore it
 
-`notebooks/explore_crops.ipynb` shows the rows per crop, what each crop needs and which
-measurements move together:
+- `notebooks/explore_crops.ipynb` shows the rows per crop, what each crop needs and which
+  measurements move together.
+- `notebooks/paddy_yield.ipynb` compares the yield per hectare of paddy fields between varieties,
+  soils and amounts of rain.
 
 ```bash
-jupyter lab notebooks/explore_crops.ipynb
+jupyter lab notebooks
 ```
 
 ## Train it
